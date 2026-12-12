@@ -1,0 +1,698 @@
+{
+  "manuscript": {
+    "title": "Predicting peri-implant bone loss during maintenance through continual MedGemma clinical inference",
+    "sha256": "a01bd967e1b3a2a5dfe618fdb06dfbe7bed088c058ff4ab88dc517e88a5a2f6e",
+    "venue": "Not identified",
+    "supplement": "None located",
+    "domain": "Longitudinal implant maintenance and discrete-time survival analysis",
+    "framework": "PyTorch and Transformers selected as engineering defaults",
+    "numbered_equations": [],
+    "algorithm_boxes": []
+  },
+  "scope": "Study methods, implementation references and engineering choices",
+  "claims": [
+    {
+      "source": "§2.1 Table 1 pp3,14–15",
+      "claim": "Four retrospective services. A–C development and D held out. Screen for two visits, an analysable film and a valid reference.",
+      "implementation": [
+        {
+          "file": "code/credo/ledger.py",
+          "symbol": "ledger.screening",
+          "line": 340
+        },
+        {
+          "file": "code/credo/ledger.py",
+          "symbol": "ledger.Cycle.exclusion",
+          "line": 210
+        },
+        {
+          "file": "code/credo/ledger.py",
+          "symbol": "ledger.composition",
+          "line": 325
+        },
+        {
+          "file": "code/credo/study.py",
+          "symbol": "study.experiment",
+          "line": 112
+        }
+      ],
+      "engineering_defaults_and_limits": "Use the designated implant index. Legacy nested records without an index flag use the first eligible cycle. The quality audit checks image readability separately."
+    },
+    {
+      "source": "§2.1 and §4.4 pp3,16",
+      "claim": "At least 2 mm beyond the 12-month post-loading reference, implant loss or surgical rescue. Differences over 0.2 mm require arbitration.",
+      "implementation": [
+        {
+          "file": "code/credo/ledger.py",
+          "symbol": "ledger.Outcome.parse",
+          "line": 157
+        },
+        {
+          "file": "code/credo/ledger.py",
+          "symbol": "ledger.adjudicate",
+          "line": 125
+        },
+        {
+          "file": "code/credo/quality.py",
+          "symbol": "quality.agreement",
+          "line": 180
+        }
+      ],
+      "engineering_defaults_and_limits": "Use supplied reference-relative changes, average concordant readers and use the third value otherwise. Earliest event wins. The text mixes annual prediction with 12–24 month ascertainment. No interval-censoring mechanism was specified."
+    },
+    {
+      "source": "§4.5 p16",
+      "claim": "4B vision tower with rank 8 attention updates in the final four blocks. Other tower parameters frozen.",
+      "implementation": [
+        {
+          "file": "code/credo/tower.py",
+          "symbol": "tower.local_tower",
+          "line": 57
+        },
+        {
+          "file": "code/credo/tower.py",
+          "symbol": "tower.attach",
+          "line": 24
+        },
+        {
+          "file": "code/credo/tower.py",
+          "symbol": "tower.RankUpdate",
+          "line": 12
+        },
+        {
+          "file": "code/credo/tower.py",
+          "symbol": "tower.FilmEncoder",
+          "line": 69
+        }
+      ],
+      "engineering_defaults_and_limits": "Q, K, V and output projections, unit scale, zero upper matrix and mean token pooling are engineering choices."
+    },
+    {
+      "source": "§4.6 p16",
+      "claim": "Six probing depths, bleeding, mucosa, plaque, calculus, restoration, device, loading, clinical histories and interval. Within-patient carry-forward and site median imputation.",
+      "implementation": [
+        {
+          "file": "code/credo/ledger.py",
+          "symbol": "ledger.Visit.parse",
+          "line": 87
+        },
+        {
+          "file": "code/credo/records.py",
+          "symbol": "records.Reference.fit",
+          "line": 29
+        },
+        {
+          "file": "code/credo/records.py",
+          "symbol": "records.RecordBook.raw",
+          "line": 102
+        },
+        {
+          "file": "code/credo/quality.py",
+          "symbol": "quality.carry_audit",
+          "line": 47
+        }
+      ],
+      "engineering_defaults_and_limits": "Use the same implant within patient. Training-site medians initialize unseen histories. Training modes handle categories and pooled training values handle an unseen site. One-hot codes and z scores are defaults."
+    },
+    {
+      "source": "§4.6 p16",
+      "claim": "Ordered visits enter twelve set-encoder layers.",
+      "implementation": [
+        {
+          "file": "code/credo/hazards.py",
+          "symbol": "hazards.History",
+          "line": 69
+        },
+        {
+          "file": "code/credo/records.py",
+          "symbol": "records.Reader.batch",
+          "line": 208
+        }
+      ],
+      "engineering_defaults_and_limits": "Sinusoidal order, pre-normalized attention, last valid representation, width 128, four heads, GELU and fourfold feedforward width are defaults."
+    },
+    {
+      "source": "§4.7 pp16–17",
+      "claim": "Normalize IL-1 beta and MMP8 by total protein and use modality dropout.",
+      "implementation": [
+        {
+          "file": "code/credo/ledger.py",
+          "symbol": "ledger.Panel.normalized",
+          "line": 121
+        },
+        {
+          "file": "code/credo/records.py",
+          "symbol": "records.RecordBook.fluid",
+          "line": 123
+        },
+        {
+          "file": "code/credo/hazards.py",
+          "symbol": "hazards.Fluid",
+          "line": 110
+        }
+      ],
+      "engineering_defaults_and_limits": "Panel dropout 0.20, centered features and zero embedding for absent panels are defaults. Film and history are not randomly dropped."
+    },
+    {
+      "source": "§1 pp2–3, §4.8–9 p17 and Table 9 p15",
+      "claim": "Eight three-month conditional hazards and censored likelihood. Four periods give annual risk.",
+      "implementation": [
+        {
+          "file": "code/credo/hazards.py",
+          "symbol": "hazards.Trajectory",
+          "line": 129
+        },
+        {
+          "file": "code/credo/hazards.py",
+          "symbol": "hazards.censored",
+          "line": 188
+        },
+        {
+          "file": "code/credo/hazards.py",
+          "symbol": "hazards.incidence",
+          "line": 220
+        },
+        {
+          "file": "code/credo/ledger.py",
+          "symbol": "ledger.Outcome.quarters",
+          "line": 151
+        }
+      ],
+      "engineering_defaults_and_limits": "Section 4.8 has no body. Derived loss sums minus log survival before failure and minus log hazard at failure. Only complete event-free quarters contribute. Risk equals 1 minus the cumulative product of 1 minus h. Feature concatenation and the nonlinear head are defaults."
+    },
+    {
+      "source": "§4.9 p17",
+      "claim": "Site-stratified replay of 2400 implants at fraction 0.30. Batch 32, 12 epochs, learning rate 0.0001 and cosine decay.",
+      "implementation": [
+        {
+          "file": "code/credo/partition.py",
+          "symbol": "partition.Replay.protect",
+          "line": 77
+        },
+        {
+          "file": "code/credo/partition.py",
+          "symbol": "partition.batches",
+          "line": 99
+        },
+        {
+          "file": "code/credo/fit.py",
+          "symbol": "fit.Trainer.train",
+          "line": 258
+        },
+        {
+          "file": "code/credo/fit.py",
+          "symbol": "fit.Trainer.step",
+          "line": 175
+        }
+      ],
+      "engineering_defaults_and_limits": "Independent protected archive, earliest eligible implant cycle, proportional quotas, sampling with replacement, last batch refill, AdamW, zero decay, epoch scheduling, seed 17 and float32 are defaults. No warmup, gradient clipping, accumulation or moving average."
+    },
+    {
+      "source": "§4.9 p17",
+      "claim": "Quarterly development AUC drop above 0.02 rejects the candidate.",
+      "implementation": [
+        {
+          "file": "code/credo/rounds.py",
+          "symbol": "rounds.compare_round",
+          "line": 153
+        },
+        {
+          "file": "code/credo/chronology.py",
+          "symbol": "chronology.round_history",
+          "line": 60
+        }
+      ],
+      "engineering_defaults_and_limits": "Offline comparison of paired round data. Each fit runs a single round. Automated longitudinal model promotion is outside the implementation."
+    },
+    {
+      "source": "§4.10 p17 and Table 5 p6",
+      "claim": "Site logistic calibration logit(p) = c + lambda logit(raw). Censored observations arrive over time.",
+      "implementation": [
+        {
+          "file": "code/credo/statistics.py",
+          "symbol": "statistics.mle",
+          "line": 154
+        },
+        {
+          "file": "code/credo/rounds.py",
+          "symbol": "rounds.Delayed.known",
+          "line": 30
+        },
+        {
+          "file": "code/credo/rounds.py",
+          "symbol": "rounds.hazard_fit",
+          "line": 43
+        },
+        {
+          "file": "code/credo/chronology.py",
+          "symbol": "chronology.empirical_delay",
+          "line": 122
+        },
+        {
+          "file": "code/credo/analysis.py",
+          "symbol": "analysis.development_calibration",
+          "line": 36
+        }
+      ],
+      "engineering_defaults_and_limits": "Offline annual calibration uses mature development labels. Separate delayed analysis uses completed conditional hazard terms, indexed in quarters, with four extra quarters of event lag by default. No positive outcomes means an unidentifiable intercept. This is not the unpublished label-free procedure."
+    },
+    {
+      "source": "§4.11 p17",
+      "claim": "Split conformal calibration at alpha 0.10 on the three-month increment. Non-singletons count as abstentions.",
+      "implementation": [
+        {
+          "file": "code/credo/rounds.py",
+          "symbol": "rounds.Conformal",
+          "line": 71
+        },
+        {
+          "file": "code/credo/rounds.py",
+          "symbol": "rounds.set_quantile",
+          "line": 60
+        },
+        {
+          "file": "code/credo/analysis.py",
+          "symbol": "analysis.conformal_audit",
+          "line": 66
+        }
+      ],
+      "engineering_defaults_and_limits": "First-quarter binary outcome, absolute residual, finite-sample ceiling rank and development-only calibration are defaults. Support detection and adjacent-bin rule unavailable."
+    },
+    {
+      "source": "§4.12 p17 and §2.6 pp8–9",
+      "claim": "Watch at 0.18, act at 0.34. Slope shift over 0.15, PSI over 0.25 or act rate outside 2–9 per hundred.",
+      "implementation": [
+        {
+          "file": "code/credo/windows.py",
+          "symbol": "windows.Encounter.tier",
+          "line": 90
+        },
+        {
+          "file": "code/credo/rounds.py",
+          "symbol": "rounds.Monitoring.breaches",
+          "line": 125
+        },
+        {
+          "file": "code/credo/rounds.py",
+          "symbol": "rounds.stability",
+          "line": 98
+        },
+        {
+          "file": "code/credo/chronology.py",
+          "symbol": "chronology.round_history",
+          "line": 60
+        }
+      ],
+      "engineering_defaults_and_limits": "Uniform PSI bins, smoothing and any-site veto are defaults. The observed floor of 0.18 is used for retrospective rollback scenarios. No clinical action is taken."
+    },
+    {
+      "source": "§4.4 p16",
+      "claim": "Held-out AUC at least 0.80, slope in 0.80–1.25, prospective sensitivity over 0.35 and burden below 9. MCID 0.05.",
+      "implementation": [
+        {
+          "file": "code/credo/rounds.py",
+          "symbol": "rounds.criteria",
+          "line": 174
+        },
+        {
+          "file": "code/credo/contrasts.py",
+          "symbol": "contrasts.paired_tables",
+          "line": 164
+        }
+      ],
+      "engineering_defaults_and_limits": "The checks accept aggregate values. The MCID contrast reverses the ablation sign."
+    },
+    {
+      "source": "Table 2 p4",
+      "claim": "Five-fold patient-grouped development estimates. Evaluate site D separately.",
+      "implementation": [
+        {
+          "file": "code/credo/partition.py",
+          "symbol": "partition.grouped",
+          "line": 27
+        },
+        {
+          "file": "code/credo/partition.py",
+          "symbol": "partition.folds",
+          "line": 50
+        },
+        {
+          "file": "code/credo/study.py",
+          "symbol": "study.experiment",
+          "line": 112
+        },
+        {
+          "file": "code/credo/analysis.py",
+          "symbol": "analysis.pool",
+          "line": 173
+        }
+      ],
+      "engineering_defaults_and_limits": "Site and any annual event define patient strata. One inner group reserved for calibration. D is never used for training, selection or fitting per Table 1. Table 5 permits censored observations from D and is incompatible with a strict no-fit interpretation."
+    },
+    {
+      "source": "Table 2 p4",
+      "claim": "Record logistic, image CNN, frozen head, last visit and binary comparators.",
+      "implementation": [
+        {
+          "file": "code/credo/hazards.py",
+          "symbol": "hazards.Design",
+          "line": 15
+        },
+        {
+          "file": "code/credo/hazards.py",
+          "symbol": "hazards.Trajectory",
+          "line": 129
+        },
+        {
+          "file": "code/credo/tower.py",
+          "symbol": "tower.FilmCNN",
+          "line": 82
+        },
+        {
+          "file": "code/credo/hazards.py",
+          "symbol": "hazards.objective",
+          "line": 207
+        }
+      ],
+      "engineering_defaults_and_limits": "Logistic regression uses last standardized fields. CNN layout, frozen image-only linear head and annual binary target are defaults. The ANN baselines do not identify the unpublished rule or prompts."
+    },
+    {
+      "source": "Table 3 p5",
+      "claim": "Separate refits for removing image, record, panel, history, adapter, fast calibration, hazard head, conformal gate or governor. Compare paired AUC, slope and burden.",
+      "implementation": [
+        {
+          "file": "code/credo/study.py",
+          "symbol": "study.suite",
+          "line": 175
+        },
+        {
+          "file": "code/credo/contrasts.py",
+          "symbol": "contrasts.paired_tables",
+          "line": 164
+        },
+        {
+          "file": "code/credo/contrasts.py",
+          "symbol": "contrasts.joint_effect",
+          "line": 124
+        },
+        {
+          "file": "code/credo/analysis.py",
+          "symbol": "analysis.fold_summary",
+          "line": 159
+        },
+        {
+          "file": "code/credo/chronology.py",
+          "symbol": "chronology.round_history",
+          "line": 60
+        }
+      ],
+      "engineering_defaults_and_limits": "Variants no_film, no_record, no_panel, last, frozen, slow, binary, ungated and unguarded. record_last supplies the factorial contrast. The governor contrast requires separate round records. A single fit cannot measure rollback effects."
+    },
+    {
+      "source": "Table 4 p6",
+      "claim": "Six subgroup comparisons against recall with paired gain and interaction.",
+      "implementation": [
+        {
+          "file": "code/credo/study.py",
+          "symbol": "study.compare",
+          "line": 206
+        },
+        {
+          "file": "code/credo/statistics.py",
+          "symbol": "statistics.interaction",
+          "line": 291
+        }
+      ],
+      "engineering_defaults_and_limits": "Supply indicators for periodontitis, smoking, mucosa under 2 mm, splinting, fewer than two visits yearly and bone-level tapered system. Centered cluster bootstrap interaction test is a default."
+    },
+    {
+      "source": "Table 5 p6 and §4.15 p18",
+      "claim": "Intercept, slope, Brier score, ECE in ten equal-count bins and net benefit.",
+      "implementation": [
+        {
+          "file": "code/credo/statistics.py",
+          "symbol": "statistics.calibration_intervals",
+          "line": 274
+        },
+        {
+          "file": "code/credo/statistics.py",
+          "symbol": "statistics.brier",
+          "line": 206
+        },
+        {
+          "file": "code/credo/statistics.py",
+          "symbol": "statistics.ece",
+          "line": 211
+        },
+        {
+          "file": "code/credo/statistics.py",
+          "symbol": "statistics.Confusion.utility",
+          "line": 237
+        },
+        {
+          "file": "code/credo/statistics.py",
+          "symbol": "statistics.decision_curve",
+          "line": 255
+        }
+      ],
+      "engineering_defaults_and_limits": "Benefit equals TP/n minus FP/n times t/(1-t). Thresholds 0.01 through 0.50 at 0.01 increments are defaults. A fixed positive slope preserves AUC."
+    },
+    {
+      "source": "Table 6 p7 and §4.15 p18",
+      "claim": "Separate silent and open windows by site with cluster AUC, alert burden and abstention.",
+      "implementation": [
+        {
+          "file": "code/credo/windows.py",
+          "symbol": "windows.prospective",
+          "line": 202
+        },
+        {
+          "file": "code/credo/windows.py",
+          "symbol": "windows.impact",
+          "line": 116
+        }
+      ],
+      "engineering_defaults_and_limits": "First scored encounter per implant supplies AUC. Eligibility and scoring rates are kept separate. The site assignment in Table 6 takes precedence over the abstract."
+    },
+    {
+      "source": "Table 7 p8 and §2.6 pp8–9",
+      "claim": "Event captures, lead time by interval, miss causes, changes, latency, reading time and imaging balance.",
+      "implementation": [
+        {
+          "file": "code/credo/windows.py",
+          "symbol": "windows.captures",
+          "line": 168
+        },
+        {
+          "file": "code/credo/windows.py",
+          "symbol": "windows.impact",
+          "line": 116
+        }
+      ],
+      "engineering_defaults_and_limits": "Implant events are counted once. Timings use available values. Workload uses scored visits. No combined prospective discrimination estimate."
+    },
+    {
+      "source": "§2.7 p9",
+      "claim": "Joint decision AUC, appropriateness and discordance analysis.",
+      "implementation": [
+        {
+          "file": "code/credo/windows.py",
+          "symbol": "windows.decisions",
+          "line": 267
+        }
+      ],
+      "engineering_defaults_and_limits": "Requires aligned audit records. Decision labels and appropriateness are independently supplied."
+    },
+    {
+      "source": "Table 8 p10",
+      "claim": "RANKL to OPG ratio at 2.4, quiet risk below 0.18 and adjusted progression hazard ratio at 24 months.",
+      "implementation": [
+        {
+          "file": "code/credo/followup.py",
+          "symbol": "followup.phenotype_table",
+          "line": 244
+        },
+        {
+          "file": "code/credo/followup.py",
+          "symbol": "followup.PartialLikelihood.estimate",
+          "line": 167
+        }
+      ],
+      "engineering_defaults_and_limits": "Separate analysis only. Cox adjustment includes age, sex, smoking, periodontitis, mucosa and prosthesis. Breslow ties and model-based Wald intervals are defaults."
+    },
+    {
+      "source": "§4.15 p18",
+      "claim": "Patient-clustered stratified percentile intervals with 2000 draws, Wilson proportions and cumulative dynamic AUC at 6, 12, 18 and 24 months.",
+      "implementation": [
+        {
+          "file": "code/credo/statistics.py",
+          "symbol": "statistics.Clusters.bootstrap",
+          "line": 101
+        },
+        {
+          "file": "code/credo/statistics.py",
+          "symbol": "statistics.wilson",
+          "line": 66
+        },
+        {
+          "file": "code/credo/followup.py",
+          "symbol": "followup.dynamic_auc",
+          "line": 74
+        },
+        {
+          "file": "code/credo/followup.py",
+          "symbol": "followup.product_limit",
+          "line": 27
+        },
+        {
+          "file": "code/credo/followup.py",
+          "symbol": "followup.horizons",
+          "line": 96
+        }
+      ],
+      "engineering_defaults_and_limits": "Site strata. Wilson intervals are analytic. Undefined bootstrap replicates are redrawn. Marginal censoring weights, event-free controls and competing-risk product limits are defaults."
+    },
+    {
+      "source": "§4.2 p14",
+      "claim": "Site concordance and heterogeneity.",
+      "implementation": [
+        {
+          "file": "code/credo/contrasts.py",
+          "symbol": "contrasts.site_concordance",
+          "line": 93
+        },
+        {
+          "file": "code/credo/contrasts.py",
+          "symbol": "contrasts.clustered_errors",
+          "line": 57
+        },
+        {
+          "file": "code/credo/contrasts.py",
+          "symbol": "contrasts.heterogeneity",
+          "line": 37
+        }
+      ],
+      "engineering_defaults_and_limits": "Patient delete-one jackknife, inverse variance weighting, Q, I squared and moment-based random effects are defaults."
+    },
+    {
+      "source": "§4.16 pp18–19",
+      "claim": "Restricted clinical data and an externally sourced model backbone.",
+      "implementation": [
+        {
+          "file": "code/credo/provenance.py",
+          "symbol": "provenance.training_digest",
+          "line": 45
+        },
+        {
+          "file": "code/credo/provenance.py",
+          "symbol": "provenance.frozen_digest",
+          "line": 28
+        },
+        {
+          "file": "code/credo/fit.py",
+          "symbol": "fit.Trainer.resume",
+          "line": 229
+        }
+      ],
+      "engineering_defaults_and_limits": "Digests, optimizer and random state restoration are engineering safeguards. No private input is bundled."
+    },
+    {
+      "source": "§§4.2, 4.4–4.7 pp14–17",
+      "claim": "Longitudinal visit records, films, optional index fluid measurements and reader follow-up.",
+      "implementation": [
+        {
+          "file": "code/credo/exports.py",
+          "symbol": "exports.linked_rows",
+          "line": 74
+        },
+        {
+          "file": "code/credo/exports.py",
+          "symbol": "exports.visit_row",
+          "line": 59
+        },
+        {
+          "file": "code/credo/ledger.py",
+          "symbol": "ledger.read_cycles",
+          "line": 261
+        },
+        {
+          "file": "code/credo/records.py",
+          "symbol": "records.RecordBook.fit",
+          "line": 63
+        }
+      ],
+      "engineering_defaults_and_limits": "CSV tables, headers and global coded keys are engineering choices. No private schema supplied. One copy of each visit contributes to normalization."
+    },
+    {
+      "source": "Tables 1 and 6, §§4.2, 4.7, 4.15",
+      "claim": "Distinguish implant indices from maintenance cycles and separate prospective windows. Compare aggregate cohort sizes, events and sampled panels.",
+      "implementation": [
+        {
+          "file": "code/credo/quality.py",
+          "symbol": "quality.reconcile",
+          "line": 208
+        },
+        {
+          "file": "code/credo/ledger.py",
+          "symbol": "ledger.study_indices",
+          "line": 320
+        },
+        {
+          "file": "code/credo/ledger.py",
+          "symbol": "ledger.composition",
+          "line": 325
+        },
+        {
+          "file": "code/credo/study.py",
+          "symbol": "study.experiment",
+          "line": 112
+        }
+      ],
+      "engineering_defaults_and_limits": "Reference values are restricted to an audit file. Retrospective counts use the 24-month endpoint and prospective counts use 12 months. Annual training metrics default to one designated index. Cycle-level analysis is optional."
+    },
+    {
+      "source": "§4.9 p17",
+      "claim": "Replay is stratified by development site. No protected archive or timestamps were supplied.",
+      "implementation": [
+        {
+          "file": "code/credo/partition.py",
+          "symbol": "partition.historical_replay",
+          "line": 151
+        },
+        {
+          "file": "code/credo/study.py",
+          "symbol": "study.run_fold",
+          "line": 84
+        }
+      ],
+      "engineering_defaults_and_limits": "Optional fold-local sensitivity analysis. Restrict replay to earlier records completed by each latest training cycle. Actual buffer size is reported and may fall below 2400. Independent archive remains the primary setting."
+    }
+  ],
+  "unresolved": [
+    {
+      "source": "Table 2 and section 4.5",
+      "status": "BLOCKED",
+      "scope": "Exact protocol recall, zero-shot and retrieval prompts, target-label oracle and 27B comparison. Original scoring artifacts unavailable. Paired aggregate analysis accepts independently obtained scores."
+    },
+    {
+      "source": "Table 5 and section 4.10",
+      "status": "BLOCKED",
+      "scope": "Original label-free calibration and reported post-calibration site D AUC. No identification constraint, chronological score history or original implementation."
+    },
+    {
+      "source": "Section 4.4",
+      "status": "BLOCKED",
+      "scope": "Consensus sensitivity labels and reader-level adjudication data not supplied."
+    },
+    {
+      "source": "Sections 4.13 and 4.14",
+      "status": "NOT_RUN",
+      "scope": "Clinical integration, deployment and laboratory work excluded. Aggregate operational records only."
+    },
+    {
+      "source": "Sections 4.1–4.16",
+      "status": "BLOCKED",
+      "scope": "Retrospective and prospective claims, latency, hardware timing and published intervals require private source material."
+    }
+  ]
+}

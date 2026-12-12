@@ -1,0 +1,15 @@
+*.pt
+*.safetensors
+*.jsonl
+*.png
+*.tif
+*.tiff
+*.jpg
+*.jpeg
+*.pyc
+__pycache__
+.*_cache
+runs/
+films/
+weights/
+*.csv

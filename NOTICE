@@ -1,0 +1,19 @@
+Study source
+Predicting peri-implant bone loss during maintenance through continual MedGemma clinical inference
+CREDO Investigators. Rights remain with the respective holders. No manuscript text, clinical records or study weights are distributed here.
+
+Model sources
+Google Health MedGemma project, Apache License 2.0 for repository code
+https://github.com/Google-Health/medgemma
+Google MedGemma 4B instruction-tuned model, subject to the release access terms
+https://huggingface.co/google/medgemma-4b-it
+
+External software
+Transformers SigLIP implementation, Hugging Face, Apache License 2.0
+PyTorch, BSD-style license
+NumPy and SciPy, BSD licenses
+Pillow, HPND license
+OmegaConf, BSD license
+Safetensors, Apache License 2.0
+
+Dependencies are installed separately. No third-party source files or model tensors are bundled. No redistribution license for the private study materials or original study software has been established.

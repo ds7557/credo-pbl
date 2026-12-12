@@ -1,0 +1,14 @@
+paper:
+  batch: 32
+  epochs: 12
+  rate: 0.0001
+  capacity: 2400
+  fraction: 0.30
+engineering:
+  width: 128
+  heads: 4
+  dropout: 0.20
+  seed: 17
+  variant: full
+  amp: false
+  weight_decay: 0.0

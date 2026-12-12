@@ -1,0 +1,67 @@
+{
+  "status": "PARTIALLY_VERIFIED",
+  "claim_review": "PARTIALLY_VERIFIED",
+  "checks": [
+    {
+      "check": "Method references",
+      "status": "PASS",
+      "details": "28 method entries resolve to the listed source locations."
+    },
+    {
+      "check": "Source consistency",
+      "status": "PASS",
+      "details": "The training and analysis modules match their prior SHA-256 digests."
+    },
+    {
+      "check": "Static checks",
+      "status": "PASS",
+      "details": "Ruff, Black, isort and strict mypy checks completed for the application package."
+    },
+    {
+      "check": "Command entry point",
+      "status": "PASS",
+      "details": "The study command loaded and displayed its argument list."
+    },
+    {
+      "check": "Clinical data and model weights",
+      "status": "BLOCKED",
+      "details": "The original cohort, official model tensors and private study software were unavailable. No clinical performance estimate was verified."
+    },
+    {
+      "check": "Container build",
+      "status": "BLOCKED",
+      "details": "Docker executable unavailable."
+    },
+    {
+      "check": "Distributed and mixed precision training",
+      "status": "NOT_RUN"
+    }
+  ],
+  "limitations": [
+    {
+      "source": "Table 2 and section 4.5",
+      "status": "BLOCKED",
+      "scope": "Exact protocol recall, zero-shot and retrieval prompts, target-label oracle and 27B comparison. Original scoring artifacts unavailable. Paired aggregate analysis accepts independently obtained scores."
+    },
+    {
+      "source": "Table 5 and section 4.10",
+      "status": "BLOCKED",
+      "scope": "Original label-free calibration and reported post-calibration site D AUC. No identification constraint, chronological score history or original implementation."
+    },
+    {
+      "source": "Section 4.4",
+      "status": "BLOCKED",
+      "scope": "Consensus sensitivity labels and reader-level adjudication data not supplied."
+    },
+    {
+      "source": "Sections 4.13 and 4.14",
+      "status": "NOT_RUN",
+      "scope": "Clinical integration, deployment and laboratory work excluded. Aggregate operational records only."
+    },
+    {
+      "source": "Sections 4.1–4.16",
+      "status": "BLOCKED",
+      "scope": "Retrospective and prospective claims, latency, hardware timing and published intervals require private source material."
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+repos:
+  - repo: local
+    hooks:
+      - id: study-lint
+        name: Study lint
+        language: system
+        entry: ruff check
+        types: [python]
+      - id: study-format
+        name: Study format
+        language: system
+        entry: black --check
+        types: [python]

@@ -1,0 +1,187 @@
+{
+  "algorithm": "SHA-256",
+  "scope": "All distributed files except this manifest",
+  "line_rule": "Python lines containing an identifier character or digit. Empty and punctuation-only lines excluded.",
+  "lines": 3259,
+  "implementation": 3259,
+  "files": [
+    {
+      "file": "NOTICE",
+      "bytes": 931,
+      "sha256": "272a0829528f36d04dd9ffd518f4d057f9664545170ddbee26842e0189802a2d"
+    },
+    {
+      "file": "README.md",
+      "bytes": 3059,
+      "sha256": "513591948351e374ac46dd8bb8150167afa4142f05a033651f06a06d79481377"
+    },
+    {
+      "file": "claim_to_code.json",
+      "bytes": 25483,
+      "sha256": "66550312bc5ad37aa583f1306f1a1663a4a065b9325c01d165da0df978ba436c"
+    },
+    {
+      "file": "code/.dockerignore",
+      "bytes": 105,
+      "sha256": "446d48c2a3ee81f99d803057a649b9a9dd68cc100afdb91071b15e0b330aaf9f"
+    },
+    {
+      "file": "code/.gitignore",
+      "bytes": 114,
+      "sha256": "c362856e30f3e97de23472569d6ea475b3e10e87b1a77f01d56f0b39396e0ea4"
+    },
+    {
+      "file": "code/.pre-commit-config.yaml",
+      "bytes": 287,
+      "sha256": "2a550c645524c0c7e7f3b3bb0ba5cca540cf74a428259a0d18383cd256a45336"
+    },
+    {
+      "file": "code/Dockerfile",
+      "bytes": 235,
+      "sha256": "7af11e72e3c74b41ec3e65802d1ddbf6cd2e2e346efc94998cd656ecc1790020"
+    },
+    {
+      "file": "code/credo/__init__.py",
+      "bytes": 95,
+      "sha256": "954443100524db2a70320e1a8771f925319cafd8476d95c33d6324617dd4ce71",
+      "lines": 2
+    },
+    {
+      "file": "code/credo/analysis.py",
+      "bytes": 6860,
+      "sha256": "0ce6f4c7b409dbc94dec2ce9071fb2df59a74f448212b66f8ef82fc9870acc24",
+      "lines": 167
+    },
+    {
+      "file": "code/credo/chronology.py",
+      "bytes": 7417,
+      "sha256": "5a9d771c6a0afaf9dc12345da1c4e0d5872e370411c5362b1c7c3e1e71d3e4db",
+      "lines": 190
+    },
+    {
+      "file": "code/credo/cohort_counts.json",
+      "bytes": 775,
+      "sha256": "44f3bb7ca0ecb9dfdeef9e008fe87cca2a5a582e6a810d5d6b2db5aacb0c4f0c"
+    },
+    {
+      "file": "code/credo/contrasts.py",
+      "bytes": 6791,
+      "sha256": "aadc16324b8fbc21754ca150cf7ce866727fe6d8d43c06355b26e9782ee5e34a",
+      "lines": 176
+    },
+    {
+      "file": "code/credo/exports.py",
+      "bytes": 4751,
+      "sha256": "676bc4add84a90cb958837e9afbdc2d27a86e0b97b7f3e2d3d5bff7182221b18",
+      "lines": 105
+    },
+    {
+      "file": "code/credo/fit.py",
+      "bytes": 10198,
+      "sha256": "d045afe0abd5735dbb2acffa49bc3cc9a6531320e3fd0dfe8715131266726f5b",
+      "lines": 252
+    },
+    {
+      "file": "code/credo/followup.py",
+      "bytes": 8290,
+      "sha256": "da8b587806b26421221fc988e3bc2089651a7b74843fdef4d2cb402aa13bc4de",
+      "lines": 205
+    },
+    {
+      "file": "code/credo/hazards.py",
+      "bytes": 7096,
+      "sha256": "612e0f09d4e2ba1d29edae9d88e828a4066e6547f8a1e3c690c0df9a8d5322ea",
+      "lines": 178
+    },
+    {
+      "file": "code/credo/ledger.py",
+      "bytes": 12223,
+      "sha256": "713c6354980ac4a36862f5abcddbf1741573ba6d5a974c1dce52c34d5be0fce1",
+      "lines": 289
+    },
+    {
+      "file": "code/credo/partition.py",
+      "bytes": 5993,
+      "sha256": "d064e28387733ee13ee228f09e7cbdd6103105205dbe6d4c7d67211c9a63100e",
+      "lines": 143
+    },
+    {
+      "file": "code/credo/provenance.py",
+      "bytes": 4097,
+      "sha256": "b3bc3c2537b8d5a7cfd1ca7f28503160a6b5112e1d1b257b940c2ec561229b04",
+      "lines": 107
+    },
+    {
+      "file": "code/credo/quality.py",
+      "bytes": 9112,
+      "sha256": "9fe66f6f2344e6822f49e7c806c32461f997c295672fea22e7b0c85fae6757df",
+      "lines": 218
+    },
+    {
+      "file": "code/credo/records.py",
+      "bytes": 7749,
+      "sha256": "0583f1eb6bbf8b5331c09cfff716f90b7c0a488c7c8c6a3313a5398d3c9d4726",
+      "lines": 191
+    },
+    {
+      "file": "code/credo/rounds.py",
+      "bytes": 5751,
+      "sha256": "20fca075959f57f94cf37a9fe8a7dede9aab36de12813321ff3758f83435fc98",
+      "lines": 149
+    },
+    {
+      "file": "code/credo/statistics.py",
+      "bytes": 10394,
+      "sha256": "12bd440d89c771e60baabfe1f24bdc319f86c247bec18882b65f42e6bc5f2197",
+      "lines": 265
+    },
+    {
+      "file": "code/credo/study.py",
+      "bytes": 12018,
+      "sha256": "68cc6b0b80bc42912c523d8b86240228a6456b4b4fe3047a67b28edb39ea8eae",
+      "lines": 289
+    },
+    {
+      "file": "code/credo/tower.py",
+      "bytes": 3627,
+      "sha256": "51f3cb4a768eaf8f99548273973ea1f0ca443053facc87bb112384a7c4eda3af",
+      "lines": 80
+    },
+    {
+      "file": "code/credo/windows.py",
+      "bytes": 9787,
+      "sha256": "19d3268a0b606aeee2e59fe60c7fc995aa23c72e64d082c80cb10678cab9a684",
+      "lines": 253
+    },
+    {
+      "file": "code/environment.yml",
+      "bytes": 125,
+      "sha256": "9a3f67703d275c69d8c3ac4c9a4791bce1d25e9601f73de7fd46b38f61a31447"
+    },
+    {
+      "file": "code/pyproject.toml",
+      "bytes": 193,
+      "sha256": "0b5d01d1f7850748ce7211ccd050cecc0f1706353c090471eba95995941a0271"
+    },
+    {
+      "file": "code/requirements.txt",
+      "bytes": 166,
+      "sha256": "c27eb5c8e49f800aee9a6b09bc70c4e25752168161a569c2bbd7308c9271dd2c"
+    },
+    {
+      "file": "code/schedule.yaml",
+      "bytes": 194,
+      "sha256": "ee62d7f309c4c93e366494af2b3073c982d682f15f300d976c90fef51b3c72ad"
+    },
+    {
+      "file": "dataset_urls.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "verification_report.json",
+      "bytes": 2360,
+      "sha256": "d8a94d5d5c97cb209a686f4eb0fcc0f09929010d6a90958c1d093e484ea961ae"
+    }
+  ]
+}

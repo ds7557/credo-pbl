@@ -1,0 +1,8 @@
+*
+!requirements.txt
+!pyproject.toml
+!schedule.yaml
+!credo/
+credo/*
+!credo/*.py
+!credo/cohort_counts.json
